@@ -33,7 +33,7 @@ kind: ClusterConfig
 kubernetesNetworkConfig:
   ipFamily: IPv4
 managedNodeGroups:
-  - amiFamily: AmazonLinux2
+  - amiFamily: AmazonLinux2023
     desiredCapacity: 2
     disableIMDSv1: true
     disablePodIMDS: false
@@ -57,10 +57,10 @@ managedNodeGroups:
       - c5a.large
     labels:
       alpha.eksctl.io/cluster-name: java-apm-long-running-benchmark
-      alpha.eksctl.io/nodegroup-name: java-apm-nodegrp
+      alpha.eksctl.io/nodegroup-name: java-apm-nodegrp-al2023
     maxSize: 2
     minSize: 2
-    name: java-apm-nodegrp
+    name: java-apm-nodegrp-al2023
     privateNetworking: false
     releaseVersion: ""
     securityGroups:
@@ -70,7 +70,7 @@ managedNodeGroups:
       allow: false
       publicKeyPath: ""
     tags:
-      alpha.eksctl.io/nodegroup-name: java-apm-nodegrp
+      alpha.eksctl.io/nodegroup-name: java-apm-nodegrp-al2023
       alpha.eksctl.io/nodegroup-type: managed
     volumeIOPS: 3000
     volumeSize: 80
@@ -79,7 +79,7 @@ managedNodeGroups:
 metadata:
   name: java-apm-long-running-benchmark
   region: us-east-1
-  version: "1.29"
+  version: "1.37"
 privateCluster:
   enabled: false
   skipEndpointCreation: false
