@@ -1,6 +1,6 @@
 plugins {
   `kotlin-dsl`
-  id("com.diffplug.spotless") version "8.10.4"
+  id("com.diffplug.spotless") version "8.12.0"
 }
 
 spotless {
