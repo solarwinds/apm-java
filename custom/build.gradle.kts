@@ -22,6 +22,7 @@ dependencies {
   compileOnly(project(":bootstrap"))
   compileOnly(project(":libs:shared"))
   compileOnly(project(":libs:core"))
+  compileOnly(project(":libs:profiling"))
 
   compileOnly(project(":libs:config"))
   compileOnly(project(":libs:sampling"))
@@ -51,6 +52,7 @@ dependencies {
   testImplementation(project(":libs:shared"))
   testImplementation(project(":libs:core"))
   testImplementation(project(":libs:logging"))
+  testImplementation(project(":libs:profiling"))
 
   testImplementation("io.opentelemetry:opentelemetry-api-incubator")
   testImplementation("io.opentelemetry:opentelemetry-sdk-extension-declarative-config")

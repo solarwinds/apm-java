@@ -29,6 +29,7 @@ import com.solarwinds.opentelemetry.extensions.SolarwindsTracerProviderCustomize
 import com.solarwinds.opentelemetry.extensions.config.ConfigurationLoader;
 import com.solarwinds.opentelemetry.extensions.config.LogRecordExporterCustomizer;
 import com.solarwinds.opentelemetry.extensions.config.SpanExporterCustomizer;
+import com.solarwinds.opentelemetry.extensions.profiling.ContinuousProfiler;
 import io.opentelemetry.sdk.autoconfigure.spi.AutoConfigurationCustomizer;
 import io.opentelemetry.sdk.autoconfigure.spi.AutoConfigurationCustomizerProvider;
 import javax.annotation.Nonnull;
@@ -54,6 +55,7 @@ public class AutoConfigurationCustomizerProviderImpl
     try {
       ConfigurationLoader.load();
       logger.debug("Loaded via normal config");
+      ContinuousProfiler.installContextStorageWrapper();
       if (!JavaRuntimeVersionChecker.isJdkVersionSupported()) {
         logger.warn(
             String.format(

@@ -65,6 +65,7 @@ dependencies {
 
   testImplementation("io.opentelemetry:opentelemetry-api-incubator")
   testImplementation("io.opentelemetry:opentelemetry-sdk-extension-declarative-config")
+  testRuntimeOnly("com.squareup.okhttp3:okhttp-jvm:5.5.1")
 }
 
 val otelAgentVersion: String by rootProject.extra

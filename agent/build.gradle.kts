@@ -45,6 +45,7 @@ dependencies {
   javaagentLibs(project(":custom"))
   javaagentLibs(project(":libs:shared"))
   javaagentLibs(project(":instrumentation"))
+  javaagentLibs(project(":libs:profiling"))
 
   bootstrapLibs(project(":bootstrap"))
   bootstrapLibs(project(":libs:core"))

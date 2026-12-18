@@ -70,7 +70,10 @@ dependencies {
 
     api("io.opentelemetry:opentelemetry-api-incubator:$opentelemetryAlpha")
     api("io.opentelemetry:opentelemetry-exporter-otlp:$otelSdkVersion")
+    api("io.opentelemetry:opentelemetry-exporter-common:$otelSdkVersion")
     api("io.opentelemetry:opentelemetry-sdk-extension-declarative-config:$opentelemetryAlpha")
+    api("io.opentelemetry:opentelemetry-sdk-profiles:$opentelemetryAlpha")
+    api("io.opentelemetry:opentelemetry-exporter-otlp-profiles:$opentelemetryAlpha")
 
     api("org.junit.jupiter:junit-jupiter-params:$junit5")
     api("dev.cel:cel:0.15.0")
