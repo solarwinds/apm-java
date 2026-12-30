@@ -36,9 +36,13 @@ import com.solarwinds.joboe.logging.LoggerFactory;
 import com.solarwinds.joboe.sampling.SettingsManager;
 import com.solarwinds.opentelemetry.core.AgentState;
 import com.solarwinds.opentelemetry.extensions.config.SdkResourceServiceName;
+import com.solarwinds.opentelemetry.extensions.profiling.ContinuousProfiler;
 import io.opentelemetry.javaagent.extension.AgentListener;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk;
+import io.opentelemetry.sdk.autoconfigure.internal.AutoConfigureUtil;
+import io.opentelemetry.sdk.autoconfigure.spi.ConfigProperties;
+import io.opentelemetry.sdk.resources.Resource;
 import io.opentelemetry.sdk.trace.internal.SdkTracerProviderUtil;
 import io.opentelemetry.semconv.ServiceAttributes;
 import java.util.Collections;
@@ -58,11 +62,16 @@ public class SolarwindsAgentListener implements AgentListener {
   @Override
   public void afterAgent(AutoConfiguredOpenTelemetrySdk autoConfiguredOpenTelemetrySdk) {
     if (isAgentEnabled()) {
-      String serviceName = resolveServiceName(autoConfiguredOpenTelemetrySdk.getOpenTelemetrySdk());
+      Resource resource = resolveResource(autoConfiguredOpenTelemetrySdk.getOpenTelemetrySdk());
+      String serviceName =
+          resource != null ? resource.getAttribute(ServiceAttributes.SERVICE_NAME) : null;
       logger.info("Resolved service name: " + LogSanitizer.sanitize(serviceName));
       SdkResourceServiceName.set(serviceName);
 
+      ConfigProperties sdkConfig = AutoConfigureUtil.getConfig(autoConfiguredOpenTelemetrySdk);
+      ContinuousProfiler.start(resource != null ? resource : Resource.getDefault(), sdkConfig);
       executeStartupTasks(serviceName);
+
       registerShutdownTasks();
       logger.info(
           "Successfully submitted SolarwindsAPM OpenTelemetry extensions initialization tasks");
@@ -74,16 +83,19 @@ public class SolarwindsAgentListener implements AgentListener {
    * and system config since the tracer provider always carries the merged resource.
    */
   static String resolveServiceName(OpenTelemetrySdk sdk) {
+    Resource resource = resolveResource(sdk);
+    return resource != null ? resource.getAttribute(ServiceAttributes.SERVICE_NAME) : null;
+  }
+
+  static Resource resolveResource(OpenTelemetrySdk sdk) {
     if (sdk == null) {
       return null;
     }
 
     try {
-      return SdkTracerProviderUtil.getSdkResourceProvider(sdk.getSdkTracerProvider())
-          .getResource()
-          .getAttribute(ServiceAttributes.SERVICE_NAME);
+      return SdkTracerProviderUtil.getSdkResourceProvider(sdk.getSdkTracerProvider()).getResource();
     } catch (RuntimeException e) {
-      logger.warn("Unable to read the service name from the SDK resource", e);
+      logger.warn("Unable to read the SDK resource", e);
       return null;
     }
   }
@@ -162,6 +174,7 @@ public class SolarwindsAgentListener implements AgentListener {
         new Thread("SolarwindsAPM-shutdown-hook") {
           @Override
           public void run() {
+            ContinuousProfiler.shutdown();
             ClientManagerProvider
                 .closeAllManagers(); // close all rpc client, this should flush out all messages or
             // stop immediately (if not connected)

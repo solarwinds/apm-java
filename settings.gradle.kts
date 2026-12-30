@@ -49,6 +49,7 @@ include("libs:core")
 include("libs:config")
 include("libs:logging")
 include("libs:sampling")
+include("libs:profiling")
 include("testing:feature-tests")
 include("benchmarks")
 

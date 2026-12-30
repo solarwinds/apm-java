@@ -9,6 +9,15 @@
   </Match>
 
   <!--
+    The test simulates a Java 8 runtime without jdk.jfr with its own class loader; there is no
+    security manager to grant privileges in tests.
+  -->
+  <Match>
+    <Class name="com.solarwinds.opentelemetry.extensions.profiling.ContinuousProfilerTest"/>
+    <Bug pattern="DP_CREATE_CLASSLOADER_INSIDE_DO_PRIVILEGED"/>
+  </Match>
+
+  <!--
     ByteBuddy @Advice methods: parameters annotated with @Advice.Enter / @Advice.Return look
     dead to SpotBugs but are rewritten by the ByteBuddy framework at instrumentation time.
     The regex matches both the top-level instrumentation package and all sub-packages.

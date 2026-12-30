@@ -26,6 +26,7 @@ import com.solarwinds.joboe.logging.Logger;
 import com.solarwinds.joboe.logging.LoggerFactory;
 import com.solarwinds.opentelemetry.extensions.LoggingConfigProvider;
 import com.solarwinds.opentelemetry.extensions.config.parser.yaml.DeclarativeConfigParser;
+import com.solarwinds.opentelemetry.extensions.profiling.ContinuousProfiler;
 import io.opentelemetry.api.incubator.config.DeclarativeConfigProperties;
 import io.opentelemetry.sdk.autoconfigure.declarativeconfig.DeclarativeConfiguration;
 import io.opentelemetry.sdk.autoconfigure.declarativeconfig.DeclarativeConfigurationCustomizer;
@@ -75,6 +76,7 @@ public class DeclarativeLoader implements DeclarativeConfigurationCustomizerProv
     LoggerFactory.init(LoggingConfigProvider.getLoggerConfiguration(agentConfig));
 
     logger.info("Loaded via declarative config");
+    ContinuousProfiler.installContextStorageWrapper();
     if (!JavaRuntimeVersionChecker.isJdkVersionSupported()) {
       logger.warn(
           String.format(

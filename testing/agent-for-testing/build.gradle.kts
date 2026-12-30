@@ -40,6 +40,7 @@ val upstreamAgent: Configuration by configurations.creating {
 dependencies {
   javaagentLibs(project(":custom"))
   javaagentLibs(project(":libs:shared"))
+  javaagentLibs(project(":libs:profiling"))
   javaagentLibs(project(":testing:agent-test-extension"))
   javaagentLibs(project(":instrumentation:instrumentation-shared"))
   javaagentLibs(project(":instrumentation:hibernate:hibernate-shared"))
