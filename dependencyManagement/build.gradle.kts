@@ -3,7 +3,7 @@ plugins {
 }
 
 val otelAgentVersion = "2.34.0"
-val otelSdkVersion = "1.68.0"
+val otelSdkVersion = "1.69.1"
 
 val mockitoVersion = "5.2.0"
 val byteBuddyVersion = "1.18.17"
